@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3 sign_language.db \".schema SignVideos\")",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(sqlite3 sign_language.db \"SELECT character_name, character_video FROM SignVideos WHERE character_name IN \\('A', 'B', 'Z'\\) LIMIT 3;\")"
+    ]
+  }
+}
