@@ -16,6 +16,8 @@ dependencies:
   image: ^4.3.0
   flutter_animate: ^4.5.2
   webview_flutter: ^4.8.0
+  speech_to_text: ^7.0.0
+  avatar_glow: ^3.0.1
 
 dev_dependencies:
   flutter_test:
@@ -34,3 +36,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/models/
+    - assets/sign_language/letters/
+    - assets/sign_language/gifs/
+    - assets/sign_language/icons/

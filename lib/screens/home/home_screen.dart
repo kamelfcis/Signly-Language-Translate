@@ -6,6 +6,7 @@ import '../../core/app_storage.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/gradient_background.dart';
 import '../auth/login_screen.dart';
+import '../translate/translate_hub_screen.dart';
 import 'dictionary_screen.dart';
 import 'practice_screen.dart';
 import 'recognition_screen.dart';
@@ -68,12 +69,15 @@ class _HomeScreenState extends State<HomeScreen> {
               child: _tab == 0
                   ? const RecognitionScreen(key: ValueKey('recognize'))
                   : _tab == 1
-                      ? const DictionaryScreen(key: ValueKey('dictionary'))
+                      ? const TranslateHubScreen(key: ValueKey('translate'))
                       : _tab == 2
-                          ? const PracticeScreen(key: ValueKey('practice'))
+                          ? const DictionaryScreen(key: ValueKey('dictionary'))
                           : _tab == 3
-                              ? const SettingsScreen(key: ValueKey('settings'))
-                              : _ProfileTab(key: const ValueKey('profile'), userName: _userName),
+                              ? const PracticeScreen(key: ValueKey('practice'))
+                              : _ProfileTab(
+                                  key: const ValueKey('profile'),
+                                  userName: _userName,
+                                ),
             ),
           ),
         ),
@@ -83,9 +87,9 @@ class _HomeScreenState extends State<HomeScreen> {
         onDestinationSelected: (v) => setState(() => _tab = v),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.videocam_rounded), label: 'Recognize'),
+          NavigationDestination(icon: Icon(Icons.translate_rounded), label: 'Translate'),
           NavigationDestination(icon: Icon(Icons.menu_book_rounded), label: 'Dictionary'),
           NavigationDestination(icon: Icon(Icons.fitness_center_rounded), label: 'Practice'),
-          NavigationDestination(icon: Icon(Icons.tune_rounded), label: 'Settings'),
           NavigationDestination(icon: Icon(Icons.person_rounded), label: 'Profile'),
         ],
       ),
@@ -124,6 +128,20 @@ class _ProfileTab extends StatelessWidget {
             ],
           ),
         ).animate().fadeIn(duration: 320.ms).slideY(begin: 0.06),
+        const SizedBox(height: 12),
+        GlassCard(
+          borderRadius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: ListTile(
+            leading: const Icon(Icons.tune_rounded),
+            title: const Text('Settings'),
+            subtitle: const Text('Recognition thresholds and preferences'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(
+              AppNavigation.fadeTransition(const SettingsScreen()),
+            ),
+          ),
+        ).animate().fadeIn(delay: 80.ms, duration: 320.ms).slideY(begin: 0.06),
       ],
     );
   }

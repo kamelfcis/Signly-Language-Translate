@@ -47,5 +47,9 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs camera access for offline ASL recognition.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Signly needs microphone access for voice-to-sign translation.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Signly uses speech recognition to convert your voice to sign language.</string>
 </dict>
 </plist>

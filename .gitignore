@@ -43,3 +43,30 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local secrets
+.env
+.env.*
+credentials.json
+**/key.properties
+*.jks
+*.keystore
+
+# Flutter plugins
+.flutter-plugins
+
+# Python venv
+.venv/
+venv/
+
+# APK/AAB outputs (any path)
+*.apk
+*.aab
+
+# Android/iOS build caches
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
