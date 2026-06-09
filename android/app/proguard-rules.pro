@@ -10,8 +10,20 @@
 -keep class org.tensorflow.** { *; }
 -dontwarn org.tensorflow.lite.gpu.GpuDelegateFactory$Options
 
-# MediaPipe
+# MediaPipe (tasks + framework + JNI)
 -keep class com.google.mediapipe.** { *; }
+-keep class com.google.mediapipe.tasks.** { *; }
+-keep class com.google.mediapipe.framework.** { *; }
+-keep class com.google.mediapipe.formats.** { *; }
+-keep class com.google.protobuf.** { *; }
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+# App bridge
+-keep class com.example.mobile_offline.HandLandmarkerBridge { *; }
+-keep class com.example.mobile_offline.MainActivity { *; }
 
 # Auto-value annotation processor (compile-time only, safe to ignore at runtime)
 -dontwarn javax.annotation.processing.AbstractProcessor

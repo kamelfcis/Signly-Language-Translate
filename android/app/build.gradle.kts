@@ -33,8 +33,10 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("debug")
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // MediaPipe + TFLite rely on JNI/reflection; R8 minify has caused native
+            // SIGSEGV on Android 16 release builds while debug worked fine.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -48,5 +50,6 @@ flutter {
 }
 
 dependencies {
-    implementation("com.google.mediapipe:tasks-vision:latest.release")
+    // 0.10.29+ ships 16 KB page-size aligned native libs (required on Android 15/16).
+    implementation("com.google.mediapipe:tasks-vision:0.10.29")
 }

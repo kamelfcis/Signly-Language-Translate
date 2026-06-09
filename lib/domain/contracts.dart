@@ -17,3 +17,8 @@ abstract class GestureClassifier {
   Future<void> load();
   Prediction classify(List<double> features);
 }
+
+abstract class TemperatureAwareClassifier {
+  double get temperature;
+  set temperature(double value);
+}

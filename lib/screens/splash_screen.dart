@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../core/app_navigation.dart';
+import '../core/app_storage.dart';
 import '../widgets/animated_brand_text.dart';
 import '../widgets/geometric_wave_shapes.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/sign_motion_background.dart';
+import 'auth/login_screen.dart';
+import 'home/home_screen.dart';
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -19,6 +22,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final _storage = AppStorage();
   Timer? _splashTimer;
 
   @override
@@ -34,9 +38,21 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _routeNext() async {
+    final seen = await _storage.isOnboardingSeen();
+    final loggedIn = await _storage.isLoggedIn();
     if (!mounted) return;
+
+    final Widget next;
+    if (!seen) {
+      next = const OnboardingScreen();
+    } else if (loggedIn) {
+      next = const HomeScreen();
+    } else {
+      next = const LoginScreen();
+    }
+
     Navigator.of(context).pushReplacement(
-      AppNavigation.fadeTransition(const OnboardingScreen()),
+      AppNavigation.fadeTransition(next),
     );
   }
 

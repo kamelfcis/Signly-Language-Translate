@@ -18,6 +18,7 @@ dependencies:
   webview_flutter: ^4.8.0
   speech_to_text: ^7.0.0
   avatar_glow: ^3.0.1
+  path_provider: ^2.1.4
 
 dev_dependencies:
   flutter_test:
@@ -39,3 +40,4 @@ flutter:
     - assets/sign_language/letters/
     - assets/sign_language/gifs/
     - assets/sign_language/icons/
+    - assets/images/

@@ -17,18 +17,30 @@ class SignInfo {
 final kSignInfoMap = <String, SignInfo>{
   'A': SignInfo(
     label: 'A',
-    description: 'Make a fist with the thumb resting on the side of the index finger.',
-    tips: ['Curl all fingers inward', 'Keep thumb visible on the side', 'Tight, firm fist'],
+    description: 'Make a fist with palm facing the camera and thumb on the side of the index finger.',
+    tips: [
+      'Palm faces forward toward the camera',
+      'Thumb on the side of the index — not over the fingers like S',
+      'Keep a tight, firm fist',
+    ],
   ),
   'B': SignInfo(
     label: 'B',
-    description: 'Hold all four fingers straight up and together, with the thumb tucked in.',
-    tips: ['Extend fingers upward and touching', 'Tuck thumb flat against palm', 'Keep hand flat and rigid'],
+    description: 'Hold four fingers straight up and together with palm facing the camera; thumb tucked flat in the palm.',
+    tips: [
+      'Palm faces forward toward the camera',
+      'Four fingers together pointing up — not spread like 4',
+      'Thumb flat and tucked against the palm',
+    ],
   ),
   'C': SignInfo(
     label: 'C',
-    description: 'Curve all fingers and thumb to form the letter C shape.',
-    tips: ['Create a circular opening', 'Fingers and thumb curve gracefully', 'Palm faces inward or outward'],
+    description: 'Curve fingers and thumb to form an open C shape, shown from the side with a visible gap.',
+    tips: [
+      'Show a curved gap between thumb and fingers',
+      'Side view works best — not a closed circle like O',
+      'Keep the opening clearly visible',
+    ],
   ),
   'D': SignInfo(
     label: 'D',

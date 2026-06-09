@@ -7,11 +7,16 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../application/offline_recognition_controller.dart';
 import '../../application/prediction_post_processor.dart';
 import '../../core/accuracy_tracker.dart';
+import '../../core/app_navigation.dart';
 import '../../domain/sign_info.dart';
+import '../../widgets/asl_reference_image.dart';
+import 'collect_data_screen.dart';
 import '../../infrastructure/camera_frame_encoder.dart';
 import '../../infrastructure/mediapipe_hand_landmark_extractor.dart';
 import '../../infrastructure/tflite_gesture_classifier.dart';
+import '../../application/landmark_quality.dart';
 import '../../widgets/glass_card.dart';
+import '../../widgets/hand_quality_banner.dart';
 import '../../widgets/hand_skeleton_painter.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -43,6 +48,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
   bool _isComplete = false;
   bool _showSkeleton = true;
   List<double>? _currentLandmarks;
+  HandQualityReport _qualityReport = const HandQualityReport(
+    isUsable: false,
+    hint: HandQualityHint.noHand,
+  );
 
   @override
   void initState() {
@@ -54,6 +63,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
       postProcessor: PredictionPostProcessor(),
     );
     _setup();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.reloadSettings();
   }
 
   Future<void> _setup() async {
@@ -104,11 +119,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
         width: image.width,
         height: image.height,
         rotation: 0,
+        targetHint: _practiceTargetHint,
       );
       if (!mounted) return;
 
       final landmarks = _controller.lastLandmarks;
       setState(() {
+        _qualityReport = _controller.qualityReport;
         if (landmarks != null) {
           _currentLandmarks = landmarks.features42;
         }
@@ -149,6 +166,19 @@ class _PracticeScreenState extends State<PracticeScreen> {
     });
   }
 
+  String? get _practiceTargetHint {
+    if ({'A', 'B', 'C'}.contains(_currentTarget)) {
+      return _currentTarget;
+    }
+    return null;
+  }
+
+  void _openCollectData() {
+    Navigator.of(context).push(
+      AppNavigation.fadeTransition(const CollectDataScreen()),
+    );
+  }
+
   void _markComplete() {
     setState(() {
       _isComplete = false;
@@ -180,6 +210,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     }
 
     final targetInfo = kSignInfoMap[_currentTarget] ?? kSignInfoMap['A']!;
+    final positioningHint = AslReferenceImage.positioningHint(_currentTarget);
+    final showPalmBanner = AslReferenceImage.showPalmForwardBanner(_currentTarget);
 
     return SafeArea(
       child: Column(
@@ -189,11 +221,24 @@ class _PracticeScreenState extends State<PracticeScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Text('Practice', style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 8),
-                Text(
-                  _currentTarget == ' ' ? 'Space' : _currentTarget,
-                  style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 48),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Practice', style: Theme.of(context).textTheme.bodySmall),
+                          const SizedBox(height: 8),
+                          Text(
+                            _currentTarget == ' ' ? 'Space' : _currentTarget,
+                            style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 48),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    AslReferenceImage(letter: _currentTarget, size: 88),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -201,6 +246,34 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
+                if (showPalmBanner) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.cyan.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.cyan.withValues(alpha: 0.35)),
+                    ),
+                    child: Text(
+                      'Match the reference — palm faces camera for A and B',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.cyan),
+                    ),
+                  ),
+                ],
+                if (positioningHint != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    positioningHint,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: Colors.amber,
+                          fontStyle: FontStyle.italic,
+                        ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -244,6 +317,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
                           ),
                         ),
                       ),
+                      if (_qualityReport.hint != HandQualityHint.ready)
+                        Positioned(
+                          top: 48,
+                          left: 12,
+                          right: 12,
+                          child: HandQualityBanner(report: _qualityReport),
+                        ),
                       Positioned(
                         bottom: 12,
                         left: 12,
@@ -377,6 +457,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _openCollectData,
+            icon: const Icon(Icons.dataset_rounded, size: 18),
+            label: const Text('Collect Training Data'),
           ),
           const SizedBox(height: 10),
           if (_isComplete)

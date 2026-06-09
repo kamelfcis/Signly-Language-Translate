@@ -31,12 +31,27 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _login() async {
-    if (!_formKey.currentState!.validate()) return;
+    final form = _formKey.currentState;
+    if (form == null || !form.validate()) return;
+
+    FocusScope.of(context).unfocus();
     setState(() => _loading = true);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
-    await _storage.saveLogin(name: _email.text.split('@').first);
-    if (!mounted) return;
-    Navigator.of(context).pushReplacement(AppNavigation.fadeTransition(const HomeScreen()));
+
+    try {
+      await _storage.saveLogin(name: _email.text.split('@').first);
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        AppNavigation.fadeTransition(const HomeScreen()),
+        (route) => false,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not sign in. Please try again.')),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override

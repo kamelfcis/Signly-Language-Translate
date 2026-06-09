@@ -46,6 +46,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _index = 0;
 
   Future<void> _finish() async {
+    await _storage.setOnboardingSeen();
     final loggedIn = await _storage.isLoggedIn();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(

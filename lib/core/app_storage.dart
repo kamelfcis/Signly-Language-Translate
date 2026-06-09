@@ -22,6 +22,7 @@ class AppStorage {
 
   Future<void> saveLogin({required String name}) async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kOnboardingSeen, true);
     await prefs.setBool(_kIsLoggedIn, true);
     await prefs.setString(_kUserName, name);
   }

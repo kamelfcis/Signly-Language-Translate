@@ -32,15 +32,27 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _signup() async {
-    if (!_formKey.currentState!.validate()) return;
+    final form = _formKey.currentState;
+    if (form == null || !form.validate()) return;
+
+    FocusScope.of(context).unfocus();
     setState(() => _loading = true);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
-    await _storage.saveLogin(name: _name.text.trim());
-    if (!mounted) return;
-    Navigator.of(context).pushAndRemoveUntil(
-      AppNavigation.fadeTransition(const HomeScreen()),
-      (route) => false,
-    );
+
+    try {
+      await _storage.saveLogin(name: _name.text.trim());
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        AppNavigation.fadeTransition(const HomeScreen()),
+        (route) => false,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not create account. Please try again.')),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override

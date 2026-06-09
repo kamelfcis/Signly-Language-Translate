@@ -18,6 +18,24 @@ const kLetters = [
   '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
 ];
 
+/// Classifier labels matching assets/models/labels.json (37 classes).
+const kClassifierLetterLabels = [
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+];
+
+const kClassifierNumberLabels = [
+  '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+];
+
+const kClassifierSpaceLabel = ' ';
+
+const kClassifierLabels = [
+  ...kClassifierLetterLabels,
+  ...kClassifierNumberLabels,
+  kClassifierSpaceLabel,
+];
+
 const kLetterDisplayDurationMs = 1500;
 const kSpaceDisplayDurationMs = 1000;
 const kUnknownCharDisplayDurationMs = 1000;
